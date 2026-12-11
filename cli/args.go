@@ -74,6 +74,10 @@ func InitArgs() (Args, error) {
 		return args, err
 	}
 
+	if fs.NArg() > 0 {
+		return args, fmt.Errorf("unexpected positional argument %q", fs.Arg(0))
+	}
+
 	if args.Version {
 		return args, nil
 	}

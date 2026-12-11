@@ -47,6 +47,12 @@ func TestExitCodes(t *testing.T) {
 			expectedCode: 1,
 		},
 		{
+			name:         "unexpected positional argument returns exit code 2",
+			args:         []string{"-tags={\"key\":\"value\"}", "-dir=/nonexistent/path/that/does/not/exist", "rename=false", "-keep-existing-tags"},
+			expectedCode: 2,
+			output:       []string{`unexpected positional argument "rename=false"`},
+		},
+		{
 			name:         "help flag returns exit code 0 and mentions .tofu files",
 			args:         []string{"-h"},
 			expectedCode: 0,
